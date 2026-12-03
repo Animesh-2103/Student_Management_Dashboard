@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <p class="eyebrow">STUDENT PORTAL</p>
+        <h1>Student Management Dashboard</h1>
+        <p class="subtitle">Add, view and manage student records in one place.</p>
+      </div>
+      <div class="header-badge">📚</div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-icon">👥</span>
+        <div><p>Total Students</p><strong id="studentCount">0</strong></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">✉️</span>
+        <div><p>Latest Action</p><strong id="latestAction">Ready</strong></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>Add a Student</h2><p>Enter the student's details below.</p></div>
+        <span class="step">NEW RECORD</span>
+      </div>
+      <form id="studentForm" novalidate>
+        <div class="form-grid">
+          <label>Student Name
+            <input type="text" id="name" placeholder="e.g. Aisha Sharma" autocomplete="name">
+          </label>
+          <label>Email Address
+            <input type="text" id="email" placeholder="e.g. aisha@example.com" autocomplete="email">
+          </label>
+        </div>
+        <button class="primary-btn" type="submit">＋ Add Student</button>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel records-panel">
+      <div class="section-heading records-heading">
+        <div><h2>Student Records</h2><p>All registered students appear here.</p></div>
+        <button id="toggle" class="secondary-btn" type="button">Hide Students</button>
+      </div>
+      <ul id="studentList" aria-live="polite">
+        <li class="empty-state" id="emptyState">No students added yet. Add your first student above.</li>
+      </ul>
+    </section>
+    <footer>Student Management Dashboard <span>•</span> jQuery Mini Project</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
